@@ -1,0 +1,235 @@
+{
+ "audio_dir": "audio",
+ "shots": [
+  {
+   "set": "street",
+   "time": "day",
+   "camera": "medium",
+   "actors": [
+    {
+     "who": "krish",
+     "at": [
+      -1.6,
+      1
+     ],
+     "yaw": 22,
+     "head": 15,
+     "mood": "shock"
+    },
+    {
+     "who": "priya",
+     "at": [
+      2.15,
+      0
+     ],
+     "yaw": -18,
+     "pose": "hold",
+     "mood": "neutral"
+    },
+    {
+     "who": "boy",
+     "at": [
+      -6,
+      -4
+     ],
+     "to": [
+      6,
+      -4
+     ],
+     "yaw": 90,
+     "pose": "walk",
+     "background": true
+    }
+   ],
+   "badges": [
+    {
+     "over": "priya",
+     "number": 20,
+     "from": 2.2
+    }
+   ],
+   "lines": [
+    {
+     "audio": "audio1.mp3",
+     "speaker": "narrator",
+     "text": "यो टोलमा, आफू कसको लिस्टमा कति नम्बरमा छु, देख्न सकिन्छ।"
+    }
+   ]
+  },
+  {
+   "set": "street",
+   "camera": "medium",
+   "actors": [
+    {
+     "who": "krish",
+     "at": [
+      -1.4,
+      0
+     ],
+     "yaw": 35,
+     "mood": "sad"
+    },
+    {
+     "who": "priya",
+     "at": [
+      1.95,
+      0
+     ],
+     "yaw": -25,
+     "pose": "hold",
+     "prop": "phone",
+     "mood": "neutral"
+    }
+   ],
+   "badges": [
+    {
+     "over": "priya",
+     "number": 20
+    }
+   ],
+   "lines": [
+    {
+     "audio": "audio2.mp3",
+     "speaker": "narrator",
+     "text": "प्रियाको लिस्टमा म… बीस नम्बर।"
+    }
+   ]
+  },
+  {
+   "set": "home",
+   "time": "warm",
+   "camera": "medium",
+   "actors": [
+    {
+     "who": "putali",
+     "at": [
+      -2.4,
+      1
+     ],
+     "to": [
+      -1.1,
+      1
+     ],
+     "yaw": 40,
+     "pose": "hold",
+     "prop": "drawing",
+     "mood": "happy"
+    },
+    {
+     "who": "krish",
+     "at": [
+      1.75,
+      0
+     ],
+     "yaw": -15,
+     "pose": "sit",
+     "prop": "phone"
+    }
+   ],
+   "badges": [
+    {
+     "over": "putali",
+     "number": 1,
+     "from": 0.8
+    }
+   ],
+   "lines": [
+    {
+     "audio": "auido3.mp3",
+     "speaker": "putali",
+     "text": "दाइ, हेर! मैले तिम्रो चित्र बनाएँ!"
+    }
+   ]
+  },
+  {
+   "set": "home",
+   "time": "warm",
+   "camera": "medium",
+   "actors": [
+    {
+     "who": "putali",
+     "at": [
+      -1.1,
+      1
+     ],
+     "yaw": 30,
+     "pose": "hold",
+     "prop": "drawing",
+     "mood": "happy"
+    },
+    {
+     "who": "krish",
+     "at": [
+      1.75,
+      0
+     ],
+     "yaw": 20,
+     "head": 15,
+     "pose": "sit",
+     "prop": "phone",
+     "mood": "angry"
+    }
+   ],
+   "badges": [
+    {
+     "over": "putali",
+     "number": 1
+    }
+   ],
+   "lines": [
+    {
+     "audio": "audio4.mp3",
+     "speaker": "krish",
+     "text": "भयो, भयो। पछि हेर्छु।"
+    },
+    {
+     "audio": "audio5.mp3",
+     "speaker": "putali",
+     "text": "पछि होइन, अहिले! अहिले!"
+    }
+   ]
+  },
+  {
+   "set": "street",
+   "time": "evening",
+   "camera": "medium",
+   "actors": [
+    {
+     "who": "priya",
+     "at": [
+      1.6,
+      -2
+     ],
+     "to": [
+      1.6,
+      2
+     ],
+     "pose": "walk"
+    },
+    {
+     "who": "krish",
+     "at": [
+      -1.6,
+      -3
+     ],
+     "to": [
+      -1.6,
+      1
+     ],
+     "pose": "hold",
+     "prop": "bags",
+     "mood": "sad"
+    }
+   ],
+   "lines": [
+    {
+     "audio": "audio6.mp3",
+     "speaker": "narrator",
+     "text": "तर मलाई त बीसबाट एक पुग्नु थियो। म प्रियाको झोला बोक्थेँ, घण्टौँ कुर्थेँ।"
+    }
+   ]
+  }
+ ],
+ "renderer": "blender",
+ "quality": "medium"
+}

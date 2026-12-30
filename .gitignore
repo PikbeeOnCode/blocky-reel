@@ -1,0 +1,47 @@
+# Rendered outputs and media caches
+**/out/
+*.mp4
+*.mov
+*.mkv
+*.avi
+*.webm
+*.f32
+*.raw
+*.wav
+*.log
+
+# Keep episode voice source audio
+!episode/audio/*.mp3
+!**/audio/*.mp3
+
+# Python
+__pycache__/
+*.py[cod]
+*$py.class
+.venv/
+venv/
+env/
+.pytest_cache/
+.mypy_cache/
+
+# Blender backups and temp files
+*.blend1
+*.blend2
+*.blend@
+*.tmp
+*.bak
+
+# OS / Editor
+.DS_Store
+Thumbs.db
+desktop.ini
+*.swp
+*.swo
+.vscode/
+.idea/
+
+# Local secrets / environment
+.env
+.env.*
+*.pem
+*.key

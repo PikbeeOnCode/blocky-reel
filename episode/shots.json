@@ -1,0 +1,9 @@
+{"audio_dir":"audio","renderer":"blender","scale":0.5,"shots":[
+ {"set":"street","time":"day",
+  "camera":{"pos":[0,7,27],"pos_to":[0,5.6,20],"look":[0,4.4,0],"look_to":[0,4.6,0]},
+  "actors":[{"who":"krish","at":[-1.6,1],"yaw":22,"head":15,"mood":"shock"},
+            {"who":"priya","at":[1.8,0],"yaw":-18,"pose":"hold","mood":"neutral"},
+            {"who":"boy","at":[-6,-4],"to":[6,-4],"yaw":90,"pose":"walk"}],
+  "badges":[{"over":"priya","number":20,"from":2.2}],
+  "lines":[{"audio":"audio1.mp3","speaker":"narrator","text":"यो टोलमा, आफू कसको लिस्टमा कति नम्बरमा छु, देख्न सकिन्छ।"}]}
+]}

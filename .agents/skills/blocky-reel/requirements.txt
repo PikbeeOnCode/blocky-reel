@@ -1,0 +1,4 @@
+pillow
+uharfbuzz
+freetype-py
+imageio-ffmpeg

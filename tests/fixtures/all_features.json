@@ -1,0 +1,359 @@
+{
+ "shots": [
+  {
+   "set": "street",
+   "time": "day",
+   "camera": "medium",
+   "actors": [
+    {
+     "who": "krish",
+     "at": [
+      -2.5,
+      0
+     ],
+     "pose": "idle",
+     "mood": "neutral"
+    },
+    {
+     "who": "putali",
+     "at": [
+      0.0,
+      0
+     ],
+     "pose": "idle",
+     "mood": "happy",
+     "prop": "drawing"
+    },
+    {
+     "who": "priya",
+     "at": [
+      2.5,
+      0
+     ],
+     "pose": "idle",
+     "mood": "sad",
+     "prop": "bags"
+    },
+    {
+     "who": "boy",
+     "at": [
+      -5,
+      -4
+     ],
+     "background": true
+    }
+   ],
+   "lines": []
+  },
+  {
+   "set": "home",
+   "time": "warm",
+   "camera": "wide",
+   "actors": [
+    {
+     "who": "krish",
+     "at": [
+      -2.5,
+      0
+     ],
+     "pose": "walk",
+     "mood": "happy",
+     "prop": "drawing",
+     "to": [
+      -2.5,
+      2
+     ]
+    },
+    {
+     "who": "putali",
+     "at": [
+      0.0,
+      0
+     ],
+     "pose": "walk",
+     "mood": "sad",
+     "prop": "bags",
+     "to": [
+      0.0,
+      2
+     ]
+    },
+    {
+     "who": "priya",
+     "at": [
+      2.5,
+      0
+     ],
+     "pose": "walk",
+     "mood": "shock",
+     "prop": "phone",
+     "to": [
+      2.5,
+      2
+     ]
+    }
+   ],
+   "lines": []
+  },
+  {
+   "set": "door",
+   "time": "night",
+   "camera": "close:krish",
+   "actors": [
+    {
+     "who": "krish",
+     "at": [
+      -2.5,
+      0
+     ],
+     "pose": "sit",
+     "mood": "sad",
+     "prop": "bags"
+    },
+    {
+     "who": "putali",
+     "at": [
+      0.0,
+      0
+     ],
+     "pose": "sit",
+     "mood": "shock",
+     "prop": "phone"
+    },
+    {
+     "who": "priya",
+     "at": [
+      2.5,
+      0
+     ],
+     "pose": "sit",
+     "mood": "angry"
+    }
+   ],
+   "lines": []
+  },
+  {
+   "set": "courtyard",
+   "time": "evening",
+   "camera": "medium",
+   "actors": [
+    {
+     "who": "krish",
+     "at": [
+      -2.5,
+      0
+     ],
+     "pose": "point",
+     "mood": "shock",
+     "prop": "phone"
+    },
+    {
+     "who": "putali",
+     "at": [
+      0.0,
+      0
+     ],
+     "pose": "point",
+     "mood": "angry"
+    },
+    {
+     "who": "priya",
+     "at": [
+      2.5,
+      0
+     ],
+     "pose": "point",
+     "mood": "cry",
+     "prop": "drawing"
+    }
+   ],
+   "lines": []
+  },
+  {
+   "set": "street",
+   "time": "day",
+   "camera": "wide",
+   "actors": [
+    {
+     "who": "krish",
+     "at": [
+      -2.5,
+      0
+     ],
+     "pose": "hold",
+     "mood": "angry"
+    },
+    {
+     "who": "putali",
+     "at": [
+      0.0,
+      0
+     ],
+     "pose": "hold",
+     "mood": "cry",
+     "prop": "drawing"
+    },
+    {
+     "who": "priya",
+     "at": [
+      2.5,
+      0
+     ],
+     "pose": "hold",
+     "mood": "neutral",
+     "prop": "bags"
+    }
+   ],
+   "lines": []
+  },
+  {
+   "set": "home",
+   "time": "warm",
+   "camera": "close:krish",
+   "actors": [
+    {
+     "who": "krish",
+     "at": [
+      -2.5,
+      0
+     ],
+     "pose": "hug",
+     "mood": "cry",
+     "prop": "drawing"
+    },
+    {
+     "who": "putali",
+     "at": [
+      0.0,
+      0
+     ],
+     "pose": "hug",
+     "mood": "neutral",
+     "prop": "bags"
+    },
+    {
+     "who": "priya",
+     "at": [
+      2.5,
+      0
+     ],
+     "pose": "hug",
+     "mood": "happy",
+     "prop": "phone"
+    }
+   ],
+   "lines": []
+  },
+  {
+   "set": "door",
+   "time": "night",
+   "camera": "medium",
+   "actors": [
+    {
+     "who": "krish",
+     "at": [
+      -2.5,
+      0
+     ],
+     "pose": "wave",
+     "mood": "neutral",
+     "prop": "bags"
+    },
+    {
+     "who": "putali",
+     "at": [
+      0.0,
+      0
+     ],
+     "pose": "wave",
+     "mood": "happy",
+     "prop": "phone"
+    },
+    {
+     "who": "priya",
+     "at": [
+      2.5,
+      0
+     ],
+     "pose": "wave",
+     "mood": "sad"
+    }
+   ],
+   "lines": []
+  },
+  {
+   "set": "courtyard",
+   "time": "evening",
+   "camera": "wide",
+   "actors": [
+    {
+     "who": "krish",
+     "at": [
+      -2.5,
+      0
+     ],
+     "pose": "cry",
+     "mood": "happy",
+     "prop": "phone"
+    },
+    {
+     "who": "putali",
+     "at": [
+      0.0,
+      0
+     ],
+     "pose": "cry",
+     "mood": "sad"
+    },
+    {
+     "who": "priya",
+     "at": [
+      2.5,
+      0
+     ],
+     "pose": "cry",
+     "mood": "shock",
+     "prop": "drawing"
+    }
+   ],
+   "lines": []
+  },
+  {
+   "set": "street",
+   "time": "day",
+   "camera": "close:krish",
+   "actors": [
+    {
+     "who": "krish",
+     "at": [
+      -2.5,
+      0
+     ],
+     "pose": "dance",
+     "mood": "sad"
+    },
+    {
+     "who": "putali",
+     "at": [
+      0.0,
+      0
+     ],
+     "pose": "dance",
+     "mood": "shock",
+     "prop": "drawing"
+    },
+    {
+     "who": "priya",
+     "at": [
+      2.5,
+      0
+     ],
+     "pose": "dance",
+     "mood": "angry",
+     "prop": "bags"
+    }
+   ],
+   "lines": []
+  }
+ ]
+}

@@ -2,7 +2,7 @@
 import array, functools, re, sys, json, os, math, random, subprocess, glob, hashlib, shutil, tempfile
 from PIL import Image, ImageDraw
 import imageio_ffmpeg
-import engine as E, world as Wd
+import engine as E, world as Wd, anim
 
 FF=imageio_ffmpeg.get_ffmpeg_exe(); FPS=24; GAP=0.3; AR=48000
 NUM=str.maketrans("0123456789","०१२३४५६७८९")
@@ -180,11 +180,8 @@ def build(sh,t):
     if speaking:
         e=envelope(cur[2]); i=int((t-cur[0])*FPS); level=e[i] if i<len(e) else 0.0
     actors=sh.get("actors",[]); ids=actor_ids(actors); talker=find_actor(actors,speaking)
-    spots=[]                                                       # where everyone is at this moment
-    for a in actors:
-        x,z=a["at"]
-        if "to" in a: x+=(a["to"][0]-x)*min(1,t/sh["_dur"]); z+=(a["to"][1]-z)*min(1,t/sh["_dur"])
-        spots.append((x,z))
+    roots=[anim.resolve_root(a,t,sh["_dur"]) for a in actors]
+    spots=[(root[0],root[2]) for root in roots]
     sc=E.Scene()
     if sh.get("_models"): sc.use_models=sh["_models"]
     Wd.SETS[sh["set"]](sc); anchors={}
@@ -193,9 +190,10 @@ def build(sh,t):
         if talker is not None and talker!=i and a.get("pose")!="walk" and not a.get("background"):   # turn to the speaker
             sx,sz=spots[talker]; want=math.atan2(sx-x,(sz-z)+2.5)
             look=max(-0.6,min(0.6,want-math.radians(a.get("yaw",0))))
-        Wd.character(sc,who,(x,0,z),math.radians(a.get("yaw",0)),a.get("pose","idle"),a.get("mood","neutral"),t,
-                     talk=level if talker==i else 0.0, speaking=talker==i, look=look, head=math.radians(a.get("head",0)), prop=a.get("prop"))
-        anchors[ids[i]]=(x,Wd.MODELS[who]["top"] if who in sc.use_models else 7.5*Wd.CAST[who]["scale"],z)
+        state=anim.resolve_actor_state(a,t,sh["_dur"],talk=level if talker==i else 0.0,
+                                       speaking=talker==i,look=look,pos=roots[i])
+        Wd.character(sc,who,state.root.pos,state=state)
+        anchors[ids[i]]=(state.root.pos[0],Wd.MODELS[who]["top"] if who in sc.use_models else 7.5*Wd.CAST[who]["scale"],state.root.pos[2])
     tm=sh.get("time","day")
     return sc,camera,anchors,cur,tm,{"pos":lerp("pos"),"look":lerp("look"),"fov":cam.get("fov",38)}
 

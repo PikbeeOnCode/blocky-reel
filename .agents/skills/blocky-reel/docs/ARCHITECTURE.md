@@ -4,6 +4,10 @@
 
 Owns the scene vocabulary: character definitions, sets/environments, poses, moods, props, world-space placement and the current procedural movement behavior. This is an active design area. Keep environment construction separate from episode-specific dialogue and shot timing.
 
+## Animation state module - `scripts/anim.py`
+
+Resolves one immutable `ActorState` per actor and frame from existing shot fields and timeline. It resolves root interpolation and current procedural pose values without drawing geometry or changing the episode JSON schema. `world.character()` keeps its Phase 0.1 argument interface and can also draw an explicit state. The reserved `knee`, `elbow`, and prop `grip` fields remain unset and are ignored by current renderers.
+
 ## 2. Geometry/render layer — `scripts/engine.py`
 
 Owns reusable geometry primitives, camera projection, text rendering and the lightweight Python renderer. It should not decide story meaning or which character speaks.
@@ -14,7 +18,7 @@ Runs inside a local Blender process. It receives a serialized frame job from `re
 
 ## 4. Production/orchestration layer — `scripts/reel.py`
 
-Reads shot JSON, resolves audio duration, computes shot state over time, creates frame jobs, composites captions/badges, invokes the selected renderer and assembles the final video with FFmpeg.
+Reads shot JSON, resolves audio duration, coordinates per-frame actor state through `anim.py`, creates frame jobs, composites captions/badges, invokes the selected renderer and assembles the final video with FFmpeg.
 
 ## 5. Episode data
 

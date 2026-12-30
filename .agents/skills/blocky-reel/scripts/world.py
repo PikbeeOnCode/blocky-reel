@@ -1,6 +1,7 @@
 """Our own characters, faces, poses and sets. Add new ones here."""
 import math, random
 from engine import rot, add, sub
+import anim
 
 def circle(cx,cy,rx,ry,n=20): return [(cx+rx*math.cos(2*math.pi*i/n),cy+ry*math.sin(2*math.pi*i/n)) for i in range(n)]
 INK=(35,25,25); WHITE=(255,255,255)
@@ -35,14 +36,19 @@ MODELS={"krish":dict(scale=1.0,top=7.7,hip=2.05,mouth=(-.715,4.3)),"putali":dict
 
 HANDS={"krish":((1.02,3.75),(1.43,2.03)),"putali":((.72,2.85),(1.01,1.43)),"priya":((.78,3.95),(1.08,2.18))}
 
-def character(scene,name,pos,yaw=0,pose="idle",mood="neutral",t=0.0,talk=0.0,head=0.0,prop=None,speaking=False,look=0.0):
+def character(scene,name,pos,yaw=0,pose="idle",mood="neutral",t=0.0,talk=0.0,head=0.0,prop=None,speaking=False,look=0.0,state=None):
+    """Draw an actor. Existing positional arguments remain supported."""
+    if state is None:
+        # Legacy API values use radians for yaw/head and supply a resolved root.
+        actor={"who":name,"at":[pos[0],pos[2]],"yaw":math.degrees(yaw),"head":math.degrees(head),
+               "pose":pose,"mood":mood,"prop":prop}
+        state=anim.resolve_actor_state(actor,t,1.0,talk=talk,speaking=speaking,look=look,pos=pos)
+    name=state.who; pos=state.root.pos; yaw=state.root.yaw
+    pose=state.upper_body; mood=state.face.expression; talk=state.face.mouth
+    prop=state.props[0].id if state.props else None
     c=CAST[name]; s=c["scale"]
-    swing=math.sin(t*7)*0.6 if pose=="walk" else 0
-    bob=abs(math.sin(t*7))*0.08 if pose in("walk","dance") else math.sin(t*2)*0.015
-    k=min(1,t/0.45); k=k*k*(3-2*k)                      # ease into the pose
-    if mood=="shock" and t<0.4: bob+=math.sin(t/0.4*math.pi)*0.3
-    if mood=="happy" and pose in("idle","wave","hug"): bob+=abs(math.sin(t*5))*0.07
-    sit=pose=="sit"; drop=-1.35 if sit else 0
+    bob=state.bob; k=state.pose_ease
+    sit=state.locomotion.type=="sit"; drop=-1.35 if sit else 0
     real=name in scene.use_models
     if real:                                            # pose angles for the .blend model
         m=MODELS[name]; drop=-(m["hip"]-0.6)*m["scale"]/s if sit else 0
@@ -54,29 +60,18 @@ def character(scene,name,pos,yaw=0,pose="idle",mood="neutral",t=0.0,talk=0.0,hea
     joints={}; hands={}
     phone_side=("L" if pos[0]>=0 else "R") if prop=="phone" else None     # one hand, on the side away from the middle
     for side,sg in (("R",-1),("L",1)):
-        leg=part((sg*.5,2,0), rx=-1.5 if sit else swing*sg)
+        leg=part((sg*.5,2,0), rx=state.legs[side].hip[0])
         pass
         if not real: scene.box((sg*.5,1.15,0),(.95,1.7,.95),c["pants"],leg)
         if not real: scene.box((sg*.5,.18,.06),(.98,.36,1.1),c["shoes"],leg)
-        rx,rz=0,sg*0.06
-        if pose=="walk": rx=-swing*sg
-        if pose=="point" and sg==1: rx=-1.55
-        if pose=="hold": rx=-1.1
-        if pose=="hug": rx,rz=-1.4,-sg*.45
-        if pose=="wave" and sg==1: rz=2.5+math.sin(t*9)*.3
-        if pose=="cry": rx,rz=-2.2,-sg*.35
-        if pose=="dance": rz=sg*(1.7+math.sin(t*6+sg)*.8)
-        if phone_side and pose in("idle","sit","hold"): rx,rz=(-1.1,sg*0.06) if side==phone_side else (0,sg*0.06)
-        if pose!="walk": rx*=k; rz=sg*0.06+(rz-sg*0.06)*k
-        if pose in("idle","sit"): rx+=math.sin(t*1.7+sg)*0.05; rz+=sg*math.sin(t*1.3)*0.03
-        if speaking and pose in("idle","sit","walk") and sg==1 and not prop: rx+=(-0.6-0.3*math.sin(t*4.5))*k
+        rx,rz=state.arms[side].shoulder
         arm=part((sg*1.25,3.7,0),rx,rz)
         sh_,hand=HANDS[name] if real else ((1.25,3.7),(1.52,2.2))
         size=m["scale"] if real else s
         off=rot((sg*(hand[0]-sh_[0])*size,(hand[1]-sh_[1])*size,0),rx,0,rz)
         lift=(bob+drop)*s
         hands[side]=add(rot(add((sg*sh_[0]*size,sh_[1]*size+lift,0),off),ry=yaw),pos)
-        joints["arm_"+side]=(rx,rz); joints["leg_"+side]=(-1.5 if sit else swing*sg,0)
+        joints["arm_"+side]=(rx,rz); joints["leg_"+side]=state.legs[side].hip
         if real: continue
         scene.box((sg*1.52,3.15,0),(.82,1.4,.85),c["top"],arm)
         scene.box((sg*1.52,2.2,0),(.72,.5,.75),c["skin"],arm)
@@ -92,13 +87,13 @@ def character(scene,name,pos,yaw=0,pose="idle",mood="neutral",t=0.0,talk=0.0,hea
             scene.box((0,-1.0*size,0),(.95*size,1.05*size,.62*size),col,tf)
             for dx in(-.18,.18): scene.box((dx*size,-.3*size,0),(.07*size,.55*size,.07*size),(60,40,40),tf)
     if prop=="phone": scene.box((0,.36*size,.12*size),(.36*size,.66*size,.09*size),(30,30,40),held(hands[phone_side]))
-    hyaw=head+look*k+math.sin(t*0.8+len(name))*0.07
-    hpitch=(.3 if mood in("sad","cry") else 0)-talk*0.07
+    hyaw=state.head.yaw
+    hpitch=state.head.pitch
     if real:
         scene.models.append(dict(who=name,pos=(pos[0],(bob+drop)*s,pos[2]),yaw=yaw,scale=m["scale"],joints=joints,head=(hpitch,hyaw),mood=mood,talk=talk,mouth=m["mouth"]))
         return
     hd=part((0,4,0),rx=hpitch,ry=hyaw)
-    blink=(t+len(name)*.7)%3.1<0.12
+    blink=state.face.eyes=="closed"
     talking=talk>0.3
     scene.box((0,4.8,0),(1.6,1.6,1.5),c["skin"],hd,decals={"front":face(mood,blink,talking)})
     hat=c["hat"]; hc=c["hair"]

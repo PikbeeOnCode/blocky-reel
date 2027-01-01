@@ -1,0 +1,76 @@
+{
+  "blender": "5.3.1",
+  "build_hash": "6dba84d904e6",
+  "settings": {
+    "engine": "BLENDER_EEVEE",
+    "samples": 32,
+    "raytracing": false,
+    "resolution": [
+      1280,
+      720
+    ],
+    "resolution_percentage": 100,
+    "day_night_same_geometry": true
+  },
+  "counts": {
+    "objects": 795,
+    "mesh_objects": 696,
+    "vertices": 9039,
+    "polygons": 8004,
+    "collections": 10,
+    "materials": 36,
+    "instances_using_shared_tree_mesh": 54
+  },
+  "render_jobs": [
+    {
+      "file": "C:\\Users\\USER\\AppData\\Local\\Temp\\blocky-reel-mission019\\Renders\\day_aerial.png",
+      "mode": "day",
+      "camera": "Camera_Day_Aerial",
+      "seconds": 4.585868400004983
+    },
+    {
+      "file": "C:\\Users\\USER\\AppData\\Local\\Temp\\blocky-reel-mission019\\Renders\\day_street.png",
+      "mode": "day",
+      "camera": "Camera_Day_Street",
+      "seconds": 0.5013887000022805
+    },
+    {
+      "file": "C:\\Users\\USER\\AppData\\Local\\Temp\\blocky-reel-mission019\\Renders\\top_down_layout.png",
+      "mode": "day",
+      "camera": "Camera_Top_Down",
+      "seconds": 0.4125209999983781
+    },
+    {
+      "file": "C:\\Users\\USER\\AppData\\Local\\Temp\\blocky-reel-mission019\\Renders\\night_aerial.png",
+      "mode": "night",
+      "camera": "Camera_Night_Aerial",
+      "seconds": 0.48573359999863897
+    },
+    {
+      "file": "C:\\Users\\USER\\AppData\\Local\\Temp\\blocky-reel-mission019\\Renders\\night_street.png",
+      "mode": "night",
+      "camera": "Camera_Night_Street",
+      "seconds": 0.47352329999557696
+    }
+  ],
+  "build_and_render_elapsed_s": 28.35550610000064,
+  "blend_file": "C:\\Users\\USER\\AppData\\Local\\Temp\\blocky-reel-mission019\\KYOS_BLOCKOUT.blend",
+  "districts": {
+    "residential": "west side, small lanes and courtyard",
+    "market": "central valley along Market_street with shop rows and chhiya stall",
+    "community": "eastern branch with open square, pavilion and water feature",
+    "natural": "green valley edge, tree instances, surrounding ridges and beyond-town roads"
+  },
+  "technical_limits": [
+    "No world streaming is implemented.",
+    "Day/night is a render-time lighting/material switch on one saved geometry scene.",
+    "Interiors and gameplay navigation are not modeled."
+  ],
+  "process_memory": {
+    "peak_working_set_bytes": 989880320,
+    "peak_working_set_mib": 944.0,
+    "sample_count": 108,
+    "exit_code_capture": null,
+    "interpretation": "PowerShell wrapper did not capture an exit code; Blender log contains M19_DONE and Blender quit, and all five PNG files exist."
+  }
+}
